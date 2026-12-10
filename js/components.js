@@ -24,6 +24,11 @@ const FOOTER_TEXT = {
     legalHeading: 'COMPLIANCE',
     legalLinks: ['Aviso Legal', 'Política de Privacidad', 'Política Ambiental', 'Cookies'],
     contactHeading: 'CONTACTO',
+    offices: [
+      { label: 'Domicilio Social',      lines: ['Paseo de la Castellana 194, Planta Baja, Puerta B', '28046 Madrid'] },
+      { label: 'Madrid Project Office', lines: ['C/ Hermosilla 77, Planta 1, Puerta A', '28001 Madrid'] },
+      { label: 'Murcia Project Office', lines: ['C/ Buenos Aires 54, Planta 1, Puerta C', '30500 Molina de Segura (Murcia)'] },
+    ],
     rights: '© 2024 Alventor Engineering &amp; Construction. Todos los derechos reservados.',
     adminLink: 'Panel Admin',
   },
@@ -34,6 +39,11 @@ const FOOTER_TEXT = {
     legalHeading: 'COMPLIANCE',
     legalLinks: ['Legal Notice', 'Privacy Policy', 'Environmental Policy', 'Cookies'],
     contactHeading: 'CONTACT',
+    offices: [
+      { label: 'Registered Office',     lines: ['Paseo de la Castellana 194, Planta Baja, Puerta B', '28046 Madrid, Spain'] },
+      { label: 'Madrid Project Office', lines: ['C/ Hermosilla 77, Planta 1, Puerta A', '28001 Madrid, Spain'] },
+      { label: 'Murcia Project Office', lines: ['C/ Buenos Aires 54, Planta 1, Puerta C', '30500 Molina de Segura (Murcia), Spain'] },
+    ],
     rights: '© 2024 Alventor Engineering &amp; Construction. All rights reserved.',
     adminLink: 'Admin Panel',
   },
@@ -174,6 +184,12 @@ function renderFooter() {
     `<a class="text-[11px] text-slate-400 hover:text-white transition-colors" href="#">${label}</a>`
   ).join('\n        ');
 
+  const officesHTML = t.offices.map(o => `
+          <div>
+            <p class="text-[10px] font-bold uppercase tracking-widest text-slate-300 mb-1">${o.label}</p>
+            <p class="text-[11px] text-slate-400 leading-relaxed">${o.lines.join('<br>')}</p>
+          </div>`).join('');
+
   const html = `
     <footer class="bg-[#0b1f3a] text-white border-t-4 border-[#C49A3C]">
       <div class="max-w-[1440px] mx-auto px-6 md:px-12 py-16 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
@@ -206,11 +222,7 @@ function renderFooter() {
         <!-- Contact -->
         <div class="flex flex-col gap-3">
           <span class="font-bold text-[11px] uppercase tracking-widest mb-1 text-[#C49A3C]">${t.contactHeading}</span>
-          <p class="text-[11px] text-slate-400 leading-relaxed">
-            C/ Rio Guadalete 5<br>
-            Pol. El Saladar<br>
-            30564 – Murcia
-          </p>
+          ${officesHTML}
           <p class="text-[11px] text-slate-400">+34 621 121 462</p>
           <p class="text-[11px] text-slate-400">info@alventor.es</p>
           <div class="flex gap-2 mt-2 flex-wrap">
